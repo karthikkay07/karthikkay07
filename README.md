@@ -144,25 +144,24 @@ A performance lab on top of `llama.cpp` that shows *why* one configuration beats
 <img src="assets/divider.svg" width="100%" alt="">
 
 <h2 align="center">📈 Training curve</h2>
+<p align="center"><sub>Self-hosted stats, re-rendered every day by a GitHub Action in <a href="scripts/profile_stats.py">scripts/profile_stats.py</a></sub></p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/karthikkay07/karthikkay07/output/training-curve.svg" width="100%" alt="Training curve: contributions per week over the last year, with totals for contributions, commits, active days, streak and stars">
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/karthikkay07/karthikkay07/output/languages.svg" width="100%" alt="Share of code by language across public repositories">
+</p>
 
 <details open>
-<summary><b>Contribution graph, eaten by a snake</b> <sub>(regenerated daily by a GitHub Action)</sub></summary>
+<summary><b>🐍&nbsp; Contribution graph, eaten by a snake</b></summary>
 <br>
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/karthikkay07/karthikkay07/output/github-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/karthikkay07/karthikkay07/output/github-snake.svg">
-    <img src="https://raw.githubusercontent.com/karthikkay07/karthikkay07/output/github-snake.svg" alt="A snake moving across Karthik's GitHub contribution graph" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/karthikkay07/karthikkay07/output/snake-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/karthikkay07/karthikkay07/output/snake-light.svg">
+    <img src="https://raw.githubusercontent.com/karthikkay07/karthikkay07/output/snake-dark.svg" alt="A snake moving across Karthik's GitHub contribution graph" width="100%">
   </picture>
-</p>
-</details>
-
-<details>
-<summary><b>📊&nbsp; Live GitHub stats</b></summary>
-<br>
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=karthikkay07&show_icons=true&hide_border=true&bg_color=0b1020&title_color=a78bfa&icon_color=22d3ee&text_color=cbd5e1&rank_icon=github" height="165" alt="GitHub stats">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=karthikkay07&layout=compact&hide_border=true&bg_color=0b1020&title_color=a78bfa&text_color=cbd5e1" height="165" alt="Top languages">
 </p>
 </details>
 
