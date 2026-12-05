@@ -14,20 +14,23 @@ No third-party dependencies.
 import argparse, datetime as dt, json, os, urllib.request
 from xml.sax.saxutils import escape as esc
 
-SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
-MONO = "'SF Mono','JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace"
+SANS = "'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Helvetica,Arial,sans-serif"
+MONO = "'SF Mono',ui-monospace,SFMono-Regular,Menlo,'JetBrains Mono',Consolas,monospace"
 
 # Surface and text inks, shared with the rest of the profile artwork.
-SURFACE, BORDER = "#0b1020", "#ffffff1f"
-TEXT_1, TEXT_2, TEXT_3 = "#f1f5f9", "#94a3b8", "#64748b"
-GRID = "#ffffff12"
-LINE = "#22d3ee"          # single series: the brand cyan
-# Categorical slots, validated on #0b1020 (lightness band, CVD and
-# normal-vision separation, contrast). Fixed order, never cycled.
-SLOTS = ["#0ea5c6", "#8b5cf6", "#e0478f", "#d98a06", "#10a37f"]
-OTHER = "#64748b"
+# Black and grey, with purple as the single highlight.
+SURFACE, BORDER = "#0a0a0b", "#27272a"
+TEXT_1, TEXT_2, TEXT_3 = "#fafafa", "#a1a1aa", "#71717a"
+GRID = "#ffffff0d"
+LINE = "#a78bfa"          # single series: purple
+PURPLE = "#8b5cf6"
+# Language slots, checked on #0a0a0b: adjacent pairs separate under normal
+# and colour-blind vision, and all clear 3:1 contrast. Every segment is also
+# labelled by name in the legend. Fixed order, never cycled.
+SLOTS = ["#8b5cf6", "#d4d4d8", "#a1a1aa", "#6d6d78"]
+OTHER = None              # drawn as an outline, not a fifth grey
 # Colour follows the language, not its rank.
-LANG_SLOT = {"Python": 0, "TypeScript": 1, "HTML": 2, "JavaScript": 3, "Go": 4}
+LANG_SLOT = {"TypeScript": 0, "Python": 1, "Go": 2, "HTML": 3}
 
 QUERY = """
 query($login: String!) {
@@ -132,7 +135,7 @@ def training_curve(d):
         x = tx0 + i * (tw + tg)
         tile_svg.append(
             f'<g class="rise" style="animation-delay:{.1 + i * .08:.2f}s">'
-            f'<rect x="{x}" y="{ty}" width="{tw}" height="92" rx="12" fill="#ffffff08" stroke="#ffffff14"/>'
+            f'<rect x="{x}" y="{ty}" width="{tw}" height="92" rx="12" fill="#ffffff06" stroke="{BORDER}"/>'
             f'<text x="{x + 18}" y="{ty + 26}" class="k">{esc(label.upper())}</text>'
             f'<text x="{x + 18}" y="{ty + 62}" class="v">{esc(value)}</text>'
             f'<text x="{x + 18}" y="{ty + 80}" class="s">{esc(sub)}</text></g>')
@@ -183,8 +186,8 @@ def training_curve(d):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Training curve: {d['total']} contributions in the last 12 months, {d['commits']} commits, current streak {cur} days, longest {longest} days. Weekly contributions peaked at {pts[peak_i] if pts else 0} in the week of {peak_week}.">
 <defs>
   <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{LINE}" stop-opacity=".28"/><stop offset="1" stop-color="{LINE}" stop-opacity="0"/></linearGradient>
-  <radialGradient id="glow" cx="1" cy="0" r=".7"><stop offset="0" stop-color="#7c3aed" stop-opacity=".22"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
-  <linearGradient id="top" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+  <radialGradient id="glow" cx="1" cy="0" r=".7"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".14"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="top" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient>
   <clipPath id="c"><rect width="{W}" height="{H}" rx="20"/></clipPath>
 </defs>
 <style>
@@ -205,12 +208,12 @@ def training_curve(d):
 <g clip-path="url(#c)">
   <rect width="{W}" height="{H}" fill="{SURFACE}"/>
   <rect width="{W}" height="{H}" fill="url(#glow)"/>
-  <rect width="{W}" height="3" fill="url(#top)"/>
+  <rect width="{W}" height="2" fill="url(#top)"/>
   <text x="40" y="50" class="t">Training curve</text>
   <text x="40" y="72" class="st">contributions per week · last 52 weeks · updated {dt.date.today().strftime("%-d %b %Y")}</text>
   {"".join(tile_svg)}
   {"".join(grid)}
-  <line x1="{px0}" x2="{px1}" y1="{py1}" y2="{py1}" stroke="#ffffff2e"/>
+  <line x1="{px0}" x2="{px1}" y1="{py1}" y2="{py1}" stroke="#3f3f46"/>
   <path d="{area}" fill="url(#fill)" class="fade"/>
   <path d="{line}" fill="none" stroke="{LINE}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="100" class="draw"/>
   <g class="fade">
@@ -250,20 +253,22 @@ def languages(d):
     for i, (name, v, col) in enumerate(named):
         w = max(avail * v / total, 3)
         delay = .2 + i * .12
-        segs.append(f'<rect x="{x:.1f}" y="{by}" width="{w:.1f}" height="{bh}" rx="4" fill="{col}" '
+        paint = f'fill="{col}"' if col else 'fill="none" stroke="#71717a" stroke-width="1.5"'
+        segs.append(f'<rect x="{x:.1f}" y="{by}" width="{w:.1f}" height="{bh}" rx="4" {paint} '
                     f'style="transform-origin:{x:.1f}px {by}px;animation:grow .9s {delay:.2f}s cubic-bezier(.4,0,.2,1) both"/>')
         x += w + gap
     lx = 40
     for name, v, col in named:
         pct = f"{100 * v / total:.1f}%"
-        legend.append(f'<circle cx="{lx + 5}" cy="140" r="5" fill="{col}"/>'
+        dot = f'fill="{col}"' if col else 'fill="none" stroke="#71717a" stroke-width="1.5"'
+        legend.append(f'<circle cx="{lx + 5}" cy="140" r="5" {dot}/>'
                       f'<text x="{lx + 18}" y="145"><tspan class="ln">{esc(name)}</tspan>'
                       f'<tspan class="lp" dx="8">{pct}</tspan></text>')
         lx += 18 + len(name) * 9 + 8 + len(pct) * 8 + 36
     summary = ", ".join(f"{n} {100 * v / total:.0f}%" for n, v, _ in named)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Languages across public repositories: {esc(summary)}.">
 <defs><clipPath id="c"><rect width="{W}" height="{H}" rx="20"/></clipPath>
-  <linearGradient id="top" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+  <linearGradient id="top" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs>
 <style>
   .t{{font:700 22px {SANS};fill:{TEXT_1}}}
   .st{{font:500 13px {MONO};fill:{TEXT_3}}}
@@ -273,7 +278,7 @@ def languages(d):
 </style>
 <g clip-path="url(#c)">
   <rect width="{W}" height="{H}" fill="{SURFACE}"/>
-  <rect width="{W}" height="3" fill="url(#top)"/>
+  <rect width="{W}" height="2" fill="url(#top)"/>
   <text x="40" y="50" class="t">Languages</text>
   <text x="40" y="72" class="st">share of code across public repos</text>
   {"".join(segs)}

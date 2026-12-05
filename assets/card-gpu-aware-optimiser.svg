@@ -1,27 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="230" viewBox="0 0 460 230" role="img" aria-label="GPU-Aware Optimiser: A llama.cpp + Streamlit lab that measures latency, TTFT and tokens/s across CPU vs GPU, threads, batch size and quantisation.">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="230" viewBox="0 0 460 230" role="img" aria-label="GPU-Aware Optimiser: Benchmarks llama.cpp on CPU vs GPU across threads, batch size and quantisation, and tunes configs with Bayesian optimisation.">
 <defs>
-  <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
-  <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <radialGradient id="gl" cx="1" cy="0" r=".9"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bd" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="gl" cx="1" cy="0" r=".9"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".16"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
   <clipPath id="cl"><rect width="460" height="230" rx="18"/></clipPath>
 </defs>
 <g clip-path="url(#cl)">
-  <rect width="460" height="230" fill="#0b1020"/>
+  <rect width="460" height="230" fill="#0a0a0b"/>
   <rect width="460" height="230" fill="url(#gl)"/>
   <rect x="-200" width="160" height="230" fill="url(#sh)" transform="skewX(-20)">
-    <animate attributeName="x" values="-260;620;620" keyTimes="0;.45;1" dur="5s" repeatCount="indefinite"/></rect>
-  <rect x="0" y="0" width="460" height="4" fill="url(#bd)"/>
+    <animate attributeName="x" values="-260;620;620" keyTimes="0;.45;1" dur="6s" repeatCount="indefinite"/></rect>
+  <rect x="0" y="0" width="460" height="2" fill="url(#bd)"/>
   <g transform="translate(28 30)">
-    <rect width="44" height="44" rx="12" fill="url(#bd)"/>
-    <text x="22" y="30" text-anchor="middle" style="font:700 20px 'SF Mono','JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace" fill="#0b1020">⚡</text>
+    <rect x=".5" y=".5" width="43" height="43" rx="12" fill="#8b5cf6" fill-opacity=".12" stroke="#5b3bc4"/>
+    <text x="22" y="30" text-anchor="middle" style="font:700 20px 'SF Mono',ui-monospace,SFMono-Regular,Menlo,'JetBrains Mono',Consolas,monospace" fill="#c4b5fd">⚡</text>
   </g>
-  <text x="86" y="50" style="font:700 22px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" fill="#f1f5f9">GPU-Aware Optimiser</text>
-  <text x="86" y="70" style="font:500 12px 'SF Mono','JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace" fill="#64748b">karthikkay07/gpu-aware-optimiser</text>
-  <text x="28" y="110" style="font:400 14.5px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" fill="#94a3b8"><tspan x="28" dy="0">A llama.cpp + Streamlit lab that measures latency,</tspan><tspan x="28" dy="21">TTFT and tokens/s across CPU vs GPU, threads, batch</tspan><tspan x="28" dy="21">size and quantisation.</tspan></text>
-  <rect x="28" y="178" width="85" height="24" rx="12" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".35"/><text x="70" y="194" text-anchor="middle" style="font:600 11.5px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" fill="#34d399">llama.cpp</text><rect x="121" y="178" width="49" height="24" rx="12" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".35"/><text x="145" y="194" text-anchor="middle" style="font:600 11.5px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" fill="#34d399">CUDA</text><rect x="178" y="178" width="106" height="24" rx="12" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".35"/><text x="231" y="194" text-anchor="middle" style="font:600 11.5px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" fill="#34d399">Quantisation</text>
-  <circle cx="360" cy="190" r="6" fill="#3572A5"/>
-  <text x="372" y="195" style="font:500 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" fill="#cbd5e1">Python</text>
-  <text x="432" y="50" text-anchor="end" style="font:600 18px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" fill="#34d399">↗</text>
-  <rect x=".5" y=".5" width="459" height="229" rx="18" fill="none" stroke="#ffffff1f"/>
+  <text x="86" y="50" style="font:700 22px 'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:-.3px" fill="#fafafa">GPU-Aware Optimiser</text>
+  <text x="86" y="70" style="font:500 12px 'SF Mono',ui-monospace,SFMono-Regular,Menlo,'JetBrains Mono',Consolas,monospace" fill="#71717a">karthikkay07/gpu-aware-optimiser</text>
+  <text x="28" y="110" style="font:400 14.5px 'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Helvetica,Arial,sans-serif" fill="#a1a1aa"><tspan x="28" dy="0">Benchmarks llama.cpp on CPU vs GPU across threads,</tspan><tspan x="28" dy="21">batch size and quantisation, and tunes configs with</tspan><tspan x="28" dy="21">Bayesian optimisation.</tspan></text>
+  <rect x="28" y="178" width="85" height="24" rx="12" fill="#ffffff" fill-opacity=".04" stroke="#3f3f46"/><text x="70" y="194" text-anchor="middle" style="font:600 11.5px 'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Helvetica,Arial,sans-serif" fill="#a1a1aa">llama.cpp</text><rect x="121" y="178" width="63" height="24" rx="12" fill="#ffffff" fill-opacity=".04" stroke="#3f3f46"/><text x="152" y="194" text-anchor="middle" style="font:600 11.5px 'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Helvetica,Arial,sans-serif" fill="#a1a1aa">Optuna</text><rect x="192" y="178" width="106" height="24" rx="12" fill="#ffffff" fill-opacity=".04" stroke="#3f3f46"/><text x="245" y="194" text-anchor="middle" style="font:600 11.5px 'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Helvetica,Arial,sans-serif" fill="#a1a1aa">Benchmarking</text>
+  <circle cx="360" cy="190" r="5" fill="none" stroke="#a1a1aa" stroke-width="2"/>
+  <text x="372" y="195" style="font:500 13px 'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Helvetica,Arial,sans-serif" fill="#e4e4e7">Python</text>
+  <text x="432" y="50" text-anchor="end" style="font:600 18px 'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Helvetica,Arial,sans-serif" fill="#a78bfa">↗</text>
+  <rect x=".5" y=".5" width="459" height="229" rx="18" fill="none" stroke="#27272a"/>
 </g>
 </svg>
