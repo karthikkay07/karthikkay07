@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://www.linkedin.com/in/karthik-k17879"><img src="https://img.shields.io/badge/LinkedIn-karthik--k17879-0b1020?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn"></a>
   <a href="mailto:karthik17879@gmail.com"><img src="https://img.shields.io/badge/Email-karthik17879%40gmail.com-0b1020?style=for-the-badge&logo=gmail&logoColor=f472b6" alt="Email"></a>
   <a href="https://github.com/karthikkay07?tab=repositories"><img src="https://img.shields.io/badge/Repos-explore-0b1020?style=for-the-badge&logo=github&logoColor=22d3ee" alt="Repositories"></a>
   <img src="https://komarev.com/ghpvc/?username=karthikkay07&style=for-the-badge&color=7c3aed&label=PROFILE+VIEWS" alt="Profile views">
