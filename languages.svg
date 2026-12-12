@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img" aria-label="Languages across public repositories: TypeScript 46%, Python 39%, Go 12%, HTML 3%, Other 0%.">
+<defs><clipPath id="c"><rect width="1200" height="190" rx="20"/></clipPath>
+  <linearGradient id="top" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs>
+<style>
+  .t{font:700 22px 'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Helvetica,Arial,sans-serif;fill:#fafafa}
+  .st{font:500 13px 'SF Mono',ui-monospace,SFMono-Regular,Menlo,'JetBrains Mono',Consolas,monospace;fill:#71717a}
+  .ln{font:600 14px 'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Helvetica,Arial,sans-serif;fill:#fafafa}
+  .lp{font:500 13px 'SF Mono',ui-monospace,SFMono-Regular,Menlo,'JetBrains Mono',Consolas,monospace;fill:#a1a1aa}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+<g clip-path="url(#c)">
+  <rect width="1200" height="190" fill="#0a0a0b"/>
+  <rect width="1200" height="2" fill="url(#top)"/>
+  <text x="40" y="50" class="t">Languages</text>
+  <text x="40" y="72" class="st">share of code across public repos</text>
+  <rect x="40.0" y="88" width="509.8" height="14" rx="4" fill="#8b5cf6" style="transform-origin:40.0px 88px;animation:grow .9s 0.20s cubic-bezier(.4,0,.2,1) both"/><rect x="551.8" y="88" width="432.3" height="14" rx="4" fill="#d4d4d8" style="transform-origin:551.8px 88px;animation:grow .9s 0.32s cubic-bezier(.4,0,.2,1) both"/><rect x="986.1" y="88" width="135.2" height="14" rx="4" fill="#a1a1aa" style="transform-origin:986.1px 88px;animation:grow .9s 0.44s cubic-bezier(.4,0,.2,1) both"/><rect x="1123.3" y="88" width="33.0" height="14" rx="4" fill="#6d6d78" style="transform-origin:1123.3px 88px;animation:grow .9s 0.56s cubic-bezier(.4,0,.2,1) both"/><rect x="1158.3" y="88" width="3.0" height="14" rx="4" fill="none" stroke="#71717a" stroke-width="1.5" style="transform-origin:1158.3px 88px;animation:grow .9s 0.68s cubic-bezier(.4,0,.2,1) both"/>
+  <circle cx="45" cy="140" r="5" fill="#8b5cf6"/><text x="58" y="145"><tspan class="ln">TypeScript</tspan><tspan class="lp" dx="8">45.8%</tspan></text><circle cx="237" cy="140" r="5" fill="#d4d4d8"/><text x="250" y="145"><tspan class="ln">Python</tspan><tspan class="lp" dx="8">38.9%</tspan></text><circle cx="393" cy="140" r="5" fill="#a1a1aa"/><text x="406" y="145"><tspan class="ln">Go</tspan><tspan class="lp" dx="8">12.2%</tspan></text><circle cx="513" cy="140" r="5" fill="#6d6d78"/><text x="526" y="145"><tspan class="ln">HTML</tspan><tspan class="lp" dx="8">3.0%</tspan></text><circle cx="643" cy="140" r="5" fill="none" stroke="#71717a" stroke-width="1.5"/><text x="656" y="145"><tspan class="ln">Other</tspan><tspan class="lp" dx="8">0.2%</tspan></text>
+  <rect x=".5" y=".5" width="1199" height="189" rx="20" fill="none" stroke="#27272a"/>
+</g>
+</svg>
